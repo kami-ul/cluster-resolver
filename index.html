@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PoE Cluster Jewel Resolver</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <style>
+    body { background-color: #0c0d0e; }
+    .poe-border { border: 1px solid #332B1F; box-shadow: 0 0 8px rgba(0,0,0,0.8); }
+    .poe-text-gold { color: #af9767; }
+    .poe-text-magic { color: #8888ff; }
+    .poe-text-error { color: #ff4444; }
+  </style>
+</head>
+<body class="text-gray-300 min-h-screen p-4 md:p-8 font-sans">
+  <div id="app" class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+
+    <div class="flex flex-col gap-4">
+      <h1 class="text-3xl font-bold poe-text-gold tracking-wider uppercase border-b border-gray-700 pb-2">
+        Cluster Jewel Resolver
+      </h1>
+      <p class="text-sm text-gray-400">
+        Hover over a Large Cluster Jewel in-game, press <kbd class="bg-gray-800 px-1 py-0.5 rounded border border-gray-600">Ctrl + C</kbd>, and paste the text below.
+      </p>
+      <textarea
+        v-model="itemText"
+        placeholder="Item Class: Jewels&#10;Rarity: Rare&#10;..."
+        class="w-full h-[500px] bg-[#1a1c20] poe-border p-4 text-sm font-mono focus:outline-none focus:border-[#af9767] resize-none poe-text-magic"
+      ></textarea>
+      <button
+        @click="itemText = ''"
+        class="bg-gray-800 hover:bg-gray-700 poe-border py-2 px-4 poe-text-gold uppercase tracking-wider transition-colors">
+        Clear Input
+      </button>
+    </div>
+
+    <div class="flex flex-col items-center justify-center bg-[#131417] poe-border p-8 relative min-h-[500px]">
+
+      <div v-if="!parsedNotables.length" class="text-gray-500 text-center">
+        <svg class="w-16 h-16 mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        <p>Waiting for valid Large Cluster Jewel text...</p>
+      </div>
+
+      <div v-else-if="parsedNotables.length !== 3" class="text-center">
+        <svg class="w-16 h-16 mx-auto mb-4 opacity-50 poe-text-error" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        <p class="poe-text-error text-lg font-bold mb-2">{{ parsedNotables.length }} Notable(s) Found</p>
+        <p class="text-gray-400">Please paste a valid 3-notable Large Cluster Jewel.</p>
+      </div>
+
+      <div v-else-if="!detectedBase" class="text-center">
+        <svg class="w-16 h-16 mx-auto mb-4 opacity-50 poe-text-error" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        <p class="poe-text-error text-lg font-bold mb-2">Unrecognized Base</p>
+        <p class="text-gray-400 mb-4">These notables do not match any known cluster jewel base.</p>
+        <div class="text-sm text-gray-500 space-y-1">
+          <p v-for="n in parsedNotables" :key="n" class="poe-text-magic">{{ n }}</p>
+        </div>
+      </div>
+
+      <div v-else class="w-full flex flex-col items-center gap-12">
+
+        <div class="text-center mb-4">
+          <h2 class="text-xs text-gray-500 uppercase tracking-widest">Detected Base</h2>
+          <p class="poe-text-gold font-bold text-sm">{{ detectedBase }}</p>
+          <p class="text-xs mt-1">{{ parsedNotables.length }} Notable(s) Allocated</p>
+        </div>
+
+        <div class="relative w-full max-w-sm flex flex-col items-center gap-16">
+
+          <div class="flex flex-col items-center">
+            <div class="text-xs text-gray-500 mb-1 font-bold">BACK (Furthest)</div>
+            <div class="poe-border bg-[#0c0d0e] px-4 py-2 min-w-[160px] text-center rounded-sm min-h-[42px] flex items-center justify-center">
+              <span class="poe-text-gold">{{ slots.back }}</span>
+            </div>
+          </div>
+
+          <div class="flex w-full justify-between gap-4">
+
+            <div class="flex flex-col items-center w-1/2">
+              <div class="text-xs text-gray-500 mb-1 font-bold">FRONT-LEFT</div>
+              <div class="poe-border bg-[#0c0d0e] px-4 py-2 w-full text-center rounded-sm min-h-[42px] flex items-center justify-center">
+                <span class="poe-text-gold">{{ slots.frontLeft }}</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col items-center w-1/2">
+              <div class="text-xs text-gray-500 mb-1 font-bold">FRONT-RIGHT</div>
+              <div class="poe-border bg-[#0c0d0e] px-4 py-2 w-full text-center rounded-sm min-h-[42px] flex items-center justify-center">
+                <span class="poe-text-gold">{{ slots.frontRight }}</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const { createApp, ref, computed } = Vue;
+
+    createApp({
+      setup() {
+        const itemText = ref("");
+        const clusterData = ref({});
+
+        fetch('cluster_jewels.json')
+          .then(r => r.json())
+          .then(data => { clusterData.value = data; })
+          .catch(err => console.error('Failed to load cluster_jewels.json:', err));
+
+        const stripEnchant = (text) => text.replace(/\s*\(enchant\)\s*$/i, '').trim();
+
+        const parsedNotables = computed(() => {
+          if (!itemText.value) return [];
+          return itemText.value
+            .split('\n')
+            .filter(line => line.startsWith('1 Added Passive Skill is '))
+            .map(line => stripEnchant(line.replace(/^1 Added Passive Skill is /, '')));
+        });
+
+        const baseGrants = computed(() => {
+          if (!itemText.value) return [];
+          return itemText.value
+            .split('\n')
+            .filter(line => line.startsWith('Added Small Passive Skills grant:'))
+            .map(line => stripEnchant(line.replace(/^Added Small Passive Skills grant:\s*/, '')));
+        });
+
+        const detectedBase = computed(() => {
+          const notables = parsedNotables.value;
+          const grants = baseGrants.value;
+          if (notables.length !== 3) return null;
+
+          const candidates = Object.entries(clusterData.value).filter(([baseName, baseNotables]) => {
+            const allNotablesMatch = notables.every(n => baseNotables.includes(n));
+            if (!allNotablesMatch) return false;
+            if (!grants.length) return true;
+            const allGrantsMatch = grants.every(g => baseName.includes(g));
+            if (allGrantsMatch) return true;
+            const concatenated = grants.join('');
+            return baseName.includes(concatenated);
+          });
+
+          return candidates.length === 1 ? candidates[0][0] : null;
+        });
+
+        const slots = computed(() => {
+          const notables = parsedNotables.value;
+          const base = detectedBase.value;
+          if (!base || notables.length !== 3) return { frontLeft: null, back: null, frontRight: null };
+
+          const baseArray = clusterData.value[base];
+          const sorted = [...notables].sort((a, b) => baseArray.indexOf(a) - baseArray.indexOf(b));
+
+          return {
+            frontLeft: sorted[0],
+            back: sorted[1],
+            frontRight: sorted[2]
+          };
+        });
+
+        return { itemText, parsedNotables, detectedBase, slots };
+      }
+    }).mount('#app');
+  </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+Your task is to extract Path of Exile Cluster Jewel notable information from PoeDB screenshot tables and output a strictly valid JSON object.
+
+### Extraction Instructions:
+
+1. **Base Type Identification**:
+   - Extract the Cluster Jewel base description from the top header text of the screenshot (e.g., "Axe Attacks deal 12% increased Damage with Hits and Ailments...").
+   - Clean up formatting and normalize the base key name (e.g., "Axe and Sword Damage").
+
+2. **Notables Sequence Extraction**:
+   - Locate the "Passive" column in the table.
+   - Extract EVERY notable name listed under the "Passive" column in exact top-to-bottom order.
+   - Ignore all tags, weight numbers, level requirements, or prefix/suffix labels.
+   - Preserve capitalization and precise spelling.
+
+3. **Output Format**:
+   - Output ONLY a raw JSON object with no Markdown formatting or conversational text.
+
+### Example Schema:
+{
+  "Axe and Sword Damage": [
+    "Vicious Skewering",
+    "Bloodscent",
+    "Run Through",
+    "Wound Aggravation",
+    "Smite the Weak",
+    "Heavy Hitter",
+    "Martial Prowess",
+    "Calamitous",
+    "Devastator",
+    "Fuel the Fight",
+    "Drive the Destruction",
+    "Feed the Fury",
+    "Aggressive Defence"
+  ]
+}
