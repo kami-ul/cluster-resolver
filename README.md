@@ -4,7 +4,7 @@ A Path of Exile tool for resolving Large Cluster Jewels. Paste an item's text an
 
 ## Usage
 
-Open `index.html` in a browser (or serve via any static HTTP server). Paste the cluster jewel's item text into the input box and click **Resolve**.
+Visit [https://kami-ul.github.io/cluster-resolver/](https://kami-ul.github.io/cluster-resolver/). Paste the cluster jewel's item text into the input box and click ***Resolve***.
 
 ## Supported Items
 
@@ -27,3 +27,5 @@ None. Runs entirely client-side with Vue 3 (loaded via CDN).
 This project is an independent fan-made tool and is not affiliated with, authorized, maintained, sponsored, or endorsed by Grinding Gear Games or Path of Exile. 
 
 Path of Exile and Grinding Gear Games are trademarks or registered trademarks of Grinding Gear Games in New Zealand and/or other countries. All game assets, imagery, and related materials are property of Grinding Gear Games.
+
+Built with opencode powered llama.cpp and Qwen 3.6
