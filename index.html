@@ -36,20 +36,20 @@
       </button>
     </div>
 
-    <div class="flex flex-col items-center justify-center bg-[#131417] poe-border p-8 relative min-h-[500px]">
+    <div class="flex flex-col items-center justify-center bg-[#131417] poe-border relative min-h-[500px]">
 
-      <div v-if="!parsedNotables.length" class="text-gray-500 text-center">
+      <div v-if="!parsedNotables.length" class="text-gray-500 text-center p-8">
         <svg class="w-16 h-16 mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
         <p>Waiting for valid Large Cluster Jewel text...</p>
       </div>
 
-      <div v-else-if="parsedNotables.length !== 3" class="text-center">
+      <div v-else-if="parsedNotables.length !== 3" class="text-center p-8">
         <svg class="w-16 h-16 mx-auto mb-4 opacity-50 poe-text-error" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
         <p class="poe-text-error text-lg font-bold mb-2">{{ parsedNotables.length }} Notable(s) Found</p>
         <p class="text-gray-400">Please paste a valid 3-notable Large Cluster Jewel.</p>
       </div>
 
-      <div v-else-if="!detectedBase" class="text-center">
+      <div v-else-if="!detectedBase" class="text-center p-8">
         <svg class="w-16 h-16 mx-auto mb-4 opacity-50 poe-text-error" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
         <p class="poe-text-error text-lg font-bold mb-2">Unrecognized Base</p>
         <p class="text-gray-400 mb-4">These notables do not match any known cluster jewel base.</p>
@@ -58,39 +58,39 @@
         </div>
       </div>
 
-      <div v-else class="w-full flex flex-col items-center gap-12">
+      <div v-else class="relative w-full h-full flex flex-col items-center">
 
-        <div class="text-center mb-4">
+        <div class="z-10 text-center pt-6 pb-2">
           <h2 class="text-xs text-gray-500 uppercase tracking-widest">Detected Base</h2>
-          <p class="poe-text-gold font-bold text-sm">{{ detectedBase }}</p>
-          <p class="text-xs mt-1">{{ parsedNotables.length }} Notable(s) Allocated</p>
+          <p class="poe-text-gold font-bold text-sm leading-tight px-4">{{ detectedBase }}</p>
         </div>
 
-        <div class="relative w-full max-w-sm flex flex-col items-center gap-16">
+        <div class="relative w-full flex-1 flex items-center justify-center overflow-hidden">
+          <div class="absolute inset-0 bg-[#131417] bg-opacity-50"></div>
 
-          <div class="flex flex-col items-center">
-            <div class="text-xs text-gray-500 mb-1 font-bold">BACK (Furthest)</div>
-            <div class="poe-border bg-[#0c0d0e] px-4 py-2 min-w-[160px] text-center rounded-sm min-h-[42px] flex items-center justify-center">
-              <span class="poe-text-gold">{{ slots.back }}</span>
-            </div>
-          </div>
+          <div class="relative z-10" style="width: 320px; height: 320px;">
+            <img src="cluster_vector.svg" alt="Cluster jewel diagram" class="absolute inset-0 w-full h-full object-contain pointer-events-none" />
 
-          <div class="flex w-full justify-between gap-4">
-
-            <div class="flex flex-col items-center w-1/2">
-              <div class="text-xs text-gray-500 mb-1 font-bold">FRONT-LEFT</div>
-              <div class="poe-border bg-[#0c0d0e] px-4 py-2 w-full text-center rounded-sm min-h-[42px] flex items-center justify-center">
-                <span class="poe-text-gold">{{ slots.frontLeft }}</span>
+            <div class="absolute" style="left: 50%; top: 8%; transform: translateX(-50%);">
+              <span class="sr-only">BACK</span>
+              <div class="poe-border bg-[#0c0d0e] bg-opacity-50 px-3 py-1.5 min-w-[130px] max-w-[170px] text-center rounded-sm">
+                <span class="poe-text-gold text-sm font-bold">{{ slots.back }}</span>
               </div>
             </div>
 
-            <div class="flex flex-col items-center w-1/2">
-              <div class="text-xs text-gray-500 mb-1 font-bold">FRONT-RIGHT</div>
-              <div class="poe-border bg-[#0c0d0e] px-4 py-2 w-full text-center rounded-sm min-h-[42px] flex items-center justify-center">
-                <span class="poe-text-gold">{{ slots.frontRight }}</span>
+            <div class="absolute" style="left: 24.6%; top: 72.5%; transform: translate(-50%, -50%);">
+              <span class="sr-only">FRONT-LEFT</span>
+              <div class="poe-border bg-[#0c0d0e] bg-opacity-50 px-3 py-1.5 min-w-[130px] max-w-[170px] text-center rounded-sm">
+                <span class="poe-text-gold text-sm font-bold">{{ slots.frontLeft }}</span>
               </div>
             </div>
 
+            <div class="absolute" style="left: 75.4%; top: 72.5%; transform: translate(-50%, -50%);">
+              <span class="sr-only">FRONT-RIGHT</span>
+              <div class="poe-border bg-[#0c0d0e] bg-opacity-50 px-3 py-1.5 min-w-[130px] max-w-[170px] text-center rounded-sm">
+                <span class="poe-text-gold text-sm font-bold">{{ slots.frontRight }}</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>

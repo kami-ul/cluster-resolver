@@ -1,0 +1,14 @@
+# Development / working files
+*.md
+!README.md
+
+# Node modules
+node_modules/
+package.json
+package-lock.json
+
+# Playwright CLI state
+.playwright-cli/
+
+# Screenshots
+screenshots/

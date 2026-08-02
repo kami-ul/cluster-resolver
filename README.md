@@ -1,1 +1,23 @@
-# Project 9
+# Cluster Resolver
+
+A Path of Exilant tool for resolving Large Cluster Jewels. Paste an item's text and see its 3 notable passives mapped onto a visual cluster diagram.
+
+## Usage
+
+Open `index.html` in a browser (or serve via any static HTTP server). Paste the cluster jewel's item text into the input box and click **Resolve**.
+
+## Supported Items
+
+3-notable Large Cluster Jewels only. The base is identified from the "Added Small Passive Skills grant:" line(s).
+
+## Files
+
+| File | Purpose |
+|------|---------|
+| `index.html` | Application |
+| `cluster_jewels.json` | Base and notable passive data |
+| `cluster_vector.svg` | Cluster jewel visualization |
+
+## Requirements
+
+None. Runs entirely client-side with Vue 3 (loaded via CDN).
