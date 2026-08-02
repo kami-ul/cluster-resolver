@@ -1,6 +1,6 @@
 # Cluster Resolver
 
-A Path of Exilant tool for resolving Large Cluster Jewels. Paste an item's text and see its 3 notable passives mapped onto a visual cluster diagram.
+A Path of Exile tool for resolving Large Cluster Jewels. Paste an item's text and see its 3 notable passives mapped onto a visual cluster diagram.
 
 ## Usage
 
@@ -21,3 +21,9 @@ Open `index.html` in a browser (or serve via any static HTTP server). Paste the 
 ## Requirements
 
 None. Runs entirely client-side with Vue 3 (loaded via CDN).
+
+## Disclaimer
+
+This project is an independent fan-made tool and is not affiliated with, authorized, maintained, sponsored, or endorsed by Grinding Gear Games or Path of Exile. 
+
+Path of Exile and Grinding Gear Games are trademarks or registered trademarks of Grinding Gear Games in New Zealand and/or other countries. All game assets, imagery, and related materials are property of Grinding Gear Games.
