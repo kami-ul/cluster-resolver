@@ -15,14 +15,14 @@
   </style>
 </head>
 <body class="text-gray-300 min-h-screen p-4 md:p-8 font-sans">
-  <div id="app" class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+  <div id="app" class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-end">
 
     <div class="flex flex-col gap-4">
       <h1 class="text-3xl font-bold poe-text-gold tracking-wider uppercase border-b border-gray-700 pb-2">
-        Cluster Jewel Resolver
+        PoE Cluster Jewel Resolver
       </h1>
       <p class="text-sm text-gray-400">
-        Hover over a Large Cluster Jewel in-game, press <kbd class="bg-gray-800 px-1 py-0.5 rounded border border-gray-600">Ctrl + C</kbd>, and paste the text below.
+        Hover over a Large Cluster Jewel in-game, press <kbd class="bg-gray-800 px-1 py-0.5 rounded border border-gray-600">Ctrl + C</kbd> and paste the text below.
       </p>
       <textarea
         v-model="itemText"
@@ -36,7 +36,14 @@
       </button>
     </div>
 
-    <div class="flex flex-col items-center justify-center bg-[#131417] poe-border relative min-h-[500px]">
+    <div class="flex flex-col h-full">
+      <div class="text-right mb-2">
+        <a href="https://kami-ul.github.io/merc-evaluator/" class="poe-text-gold underline text-sm hover:text-white transition-colors">
+          Merc Evaluator &rarr;
+        </a>
+      </div>
+
+      <div class="flex flex-col items-center justify-center bg-[#131417] poe-border relative flex-1">
 
       <div v-if="!parsedNotables.length" class="text-gray-500 text-center p-8">
         <svg class="w-16 h-16 mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
@@ -96,6 +103,12 @@
       </div>
     </div>
   </div>
+</div>
+
+  <footer class="max-w-5xl mx-auto text-center text-xs text-gray-600 mt-12 pb-8 poe-text-gold" style="line-height: 1.6;">
+    PoE Cluster Jewel Resolver is not affiliated with or endorsed by Grinding Gear Games.<br />
+    Built with <a href="https://opencode.ai/" class="underline hover:text-[#af9767] transition-colors">opencode</a> and <a href="https://github.com/ggml-org/llama.cpp" class="underline hover:text-[#af9767] transition-colors">llama.cpp</a>
+  </footer>
 
   <script>
     const { createApp, ref, computed } = Vue;
