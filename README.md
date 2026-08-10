@@ -4,7 +4,7 @@ A Path of Exile tool for resolving Large Cluster Jewels. Paste an item's text an
 
 ## Usage
 
-Visit [https://kami-ul.github.io/cluster-resolver/](https://kami-ul.github.io/cluster-resolver/). Paste the cluster jewel's item text into the input box and click ***Resolve***.
+Paste the cluster jewel's item text into the input box and click ***Resolve***.
 
 ## Supported Items
 
